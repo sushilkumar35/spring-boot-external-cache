@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: BookRegistrationApplication  # Application name
+
+  datasource:
+    url: jdbc:h2:mem:bookregdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:  # Empty password for H2
+    initialization-mode: always  # Always initialize schema
+
+  h2:
+    console:
+      enabled: true  # Enable H2 web console
+      path: /h2-console  # Console path
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update  # Automatically update schema
+    show-sql: true  # Show SQL queries in logs
+    properties:
+      hibernate:
+        format_sql: true  # Format SQL output
+
+  cache:
+    type: redis  # Use Redis for caching
+    cache-name: bookDetailsCache  # Custom cache name
+
+  data:
+    redis:
+      host: localhost  # Redis server host
+      port: 6379       # Redis server port
